@@ -2612,6 +2612,8 @@ impl RequestForwarder {
             .send_upstream(
                 &url,
                 &target_for_log,
+                app_type.as_str(),
+                &provider.id,
                 method,
                 ordered_headers,
                 extensions,

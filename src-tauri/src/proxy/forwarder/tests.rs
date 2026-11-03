@@ -483,6 +483,8 @@ async fn streaming_header_wait_uses_first_byte_timeout_on_hyper_path() {
         forwarder.send_upstream(
             &format!("http://{addr}/v1/messages"),
             "stalled upstream",
+            "claude",
+            "test-provider",
             &http::Method::POST,
             http::HeaderMap::new(),
             &http::Extensions::new(),

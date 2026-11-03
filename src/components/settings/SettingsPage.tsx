@@ -39,6 +39,7 @@ import { AboutSection } from "@/components/settings/AboutSection";
 import { RoutingSection } from "@/components/settings/sections/RoutingSection";
 import { PrivacyFilterConfigPanel } from "@/components/settings/PrivacyFilterConfigPanel";
 import { GlobalProxySettings } from "@/components/settings/GlobalProxySettings";
+import { GlobalProxyScopeSettings } from "@/components/settings/GlobalProxyScopeSettings";
 import { IpDiagnostics } from "@/components/settings/IpDiagnostics";
 import { LogConfigPanel } from "@/components/settings/LogConfigPanel";
 import { GeneralSection } from "@/components/settings/sections/GeneralSection";
@@ -405,6 +406,17 @@ export function SettingsPage({
             >
               <div className="rounded-panel border border-border bg-surface p-5">
                 <GlobalProxySettings />
+              </div>
+            </SettingsBlock>
+            <SettingsBlock
+              title={t("settings.globalProxy.scopeTitle")}
+              help={{
+                title: t("settings.globalProxy.scopeTitle"),
+                body: t("settings.globalProxy.scopeHelp"),
+              }}
+            >
+              <div className="rounded-panel border border-border bg-surface p-5">
+                <GlobalProxyScopeSettings />
               </div>
             </SettingsBlock>
             <IpDiagnostics />

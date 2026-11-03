@@ -12,6 +12,8 @@ impl RequestForwarder {
         &self,
         url: &str,
         target_for_log: &str,
+        app: &str,
+        provider_id: &str,
         method: &http::Method,
         headers: http::HeaderMap,
         extensions: &Extensions,
@@ -53,8 +55,9 @@ impl RequestForwarder {
             .map(|at| at.saturating_duration_since(started))
             .unwrap_or(timeout);
 
-        // 获取全局代理 URL（上游是本机地址时直连，不送进代理）
-        let (upstream_proxy_url, client) = crate::proxy::http_client::upstream_for_url(url);
+        // 获取全局代理 URL（上游是本机地址、或供应商不在代理范围内时直连，不送进代理）
+        let (upstream_proxy_url, client) =
+            crate::proxy::http_client::upstream_for_provider(url, app, provider_id);
 
         // SOCKS5 代理不支持 CONNECT 隧道，需要用 reqwest
         let is_socks_proxy = upstream_proxy_url

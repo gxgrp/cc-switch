@@ -152,8 +152,17 @@ impl StreamCheckService {
 
         // 探测不跟随重定向：3xx 本身就是 HTTP 响应，已证明可达。跟随反而会被
         // `/v1` ↔ `/v1/` 互跳之类的服务端配置拖进重定向循环，误判为不可达（#5747）。
-        let client =
-            crate::proxy::http_client::no_redirect_for_url(&base_url).map_err(AppError::Message)?;
+        // 有路由模式的应用和路由转发同一口径：不在出站代理范围内的供应商直连
+        let client = if app_type.spec().route_mode {
+            crate::proxy::http_client::no_redirect_for_provider(
+                &base_url,
+                app_type.as_str(),
+                &provider.id,
+            )
+        } else {
+            crate::proxy::http_client::no_redirect_for_url(&base_url)
+        }
+        .map_err(AppError::Message)?;
         let timeout = std::time::Duration::from_secs(config.timeout_secs);
         let ua = Self::custom_user_agent(provider);
 
