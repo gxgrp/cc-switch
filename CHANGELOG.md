@@ -5,6 +5,14 @@ All notable changes to CC Switch will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.44] - 2026-11-27
+
+This release lets local routing send only selected providers through the outbound proxy.
+
+### Added
+
+- **Proxy Scope for Local Routing**: Settings → Network gains a "Proxy Scope for Local Routing" block. "All providers" (default) keeps the old behavior; "Selected providers" lists every Claude Code, Codex, Gemini CLI, Grok Build and Claude Desktop provider with a checkbox, and only checked providers use the outbound proxy while the rest connect directly (bypassing the system proxy as well). The scope is stored in the `global_proxy_scope` setting, applies from the next routed request after saving, follows each provider during failover and also covers provider health checks. Sign-ins, OAuth token refreshes, Skills downloads, cloud sync and model fetching keep using the outbound proxy.
+
 ## [4.0.43] - 2026-11-26
 
 The Auth Center gets a "Query quota automatically" switch, so official account quota is only queried when you click refresh, and the tray lists saved Antigravity accounts with their remaining quota and switches between them. The Apps page now follows OpenCode 2 installs (updates, upgrade commands and uninstall), and OpenCode 2.4 sessions show the assistant replies again. Speed in the usage dashboard counts only successful requests, drops buffered bursts and no longer includes the time Claude Code spent on a stalled request. Fixes cover Codex threads that could not continue on official ChatGPT in direct mode after a Chat Completions provider, the macOS menu bar icon losing its position on every quit, quoted values in `~/.gemini/.env`, OpenClaw files with block comments, shell configs losing their final newline, Pi plugins on Vite+ and Pi official installs updated through npm.
