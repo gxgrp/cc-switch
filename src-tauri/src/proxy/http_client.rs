@@ -475,11 +475,7 @@ pub fn no_redirect_for_url(url: &str) -> Result<Client, String> {
 }
 
 /// 探测路由供应商用的不跟随重定向客户端：不在代理范围内的供应商直连，其余同 [`no_redirect_for_url`]
-pub fn no_redirect_for_provider(
-    url: &str,
-    app: &str,
-    provider_id: &str,
-) -> Result<Client, String> {
+pub fn no_redirect_for_provider(url: &str, app: &str, provider_id: &str) -> Result<Client, String> {
     if provider_uses_proxy(app, provider_id) {
         no_redirect_for_url(url)
     } else {
