@@ -108,6 +108,12 @@ impl ProxyReadCache {
 }
 
 impl Database {
+    /// Drop every cached read so the next query goes to the connection again.
+    #[cfg(test)]
+    pub(crate) fn clear_read_cache(&self) {
+        self.read_cache.invalidate_all();
+    }
+
     pub(crate) fn cached_model_pricing(
         &self,
         model: &str,

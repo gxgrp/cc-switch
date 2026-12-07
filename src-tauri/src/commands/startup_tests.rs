@@ -34,8 +34,11 @@ impl TestHome {
 
 /// Hold the same connection mutex as session sync, then poll the actual command.
 /// It must yield before the lock is released, including on a single-thread runtime.
+/// The read cache is cleared first: a warm read skips the mutex, so the command
+/// could finish on the first poll.
 /// The watchdog only prevents a regression from hanging the test process.
 fn while_connection_locked<F: Future>(db: &Arc<Database>, name: &str, command: F) -> F::Output {
+    db.clear_read_cache();
     let (locked_tx, locked_rx) = mpsc::channel();
     let (release_tx, release_rx) = mpsc::channel();
     let db = db.clone();
